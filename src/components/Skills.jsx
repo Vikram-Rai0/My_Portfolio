@@ -1,98 +1,15 @@
 import {
-  Code2,
-  Server,
-  Database,
-  Wrench,
-  Layers,
-  GraduationCap,
+  Palette,
   Sparkles,
-  TrendingUp,
   Users,
+  TrendingUp,
+  GraduationCap,
   Check,
 } from "lucide-react";
 
-import { skillGroups, skillExtras, skillsNote } from "@/data/content";
+import { productDesign, skillExtras, skillsSection } from "@/data/content.js";
 
-import ProgressBar from "./ProgressBar";
-import Reveal from "./Reveal";
-
-// Devicon logo mappings
-const skillLogos = {
-  JavaScript: "javascript/javascript-original.svg",
-  TypeScript: "typescript/typescript-original.svg",
-  React: "react/react-original.svg",
-  "Next.js": "nextjs/nextjs-original.svg",
-  "Tailwind CSS": "tailwindcss/tailwindcss-original.svg",
-  HTML: "html5/html5-original.svg",
-  CSS: "css3/css3-original.svg",
-
-  "Node.js": "nodejs/nodejs-original.svg",
-  "Express.js": "express/express-original.svg",
-  "REST APIs": null,
-  "Socket.IO": "socketio/socketio-original.svg",
-
-  MySQL: "mysql/mysql-original.svg",
-  PostgreSQL: "postgresql/postgresql-original.svg",
-  MongoDB: "mongodb/mongodb-original.svg",
-  Redis: "redis/redis-original.svg",
-
-  Git: "git/git-original.svg",
-  GitHub: "github/github-original.svg",
-  Docker: "docker/docker-original.svg",
-  Postman: "postman/postman-original.svg",
-  Vercel: null,
-};
-
-const groupIcons = {
-  frontend: Code2,
-  "front-end": Code2,
-  backend: Server,
-  "back-end": Server,
-  database: Database,
-  tools: Wrench,
-  devops: Wrench,
-  "other technologies": Layers,
-};
-
-function getGroupIcon(label) {
-  const normalizedLabel = label.toLowerCase();
-
-  const matchedKey = Object.keys(groupIcons).find((key) =>
-    normalizedLabel.includes(key)
-  );
-
-  return groupIcons[matchedKey] || Layers;
-}
-
-function getSkillLogo(name) {
-  const logo = skillLogos[name];
-
-  if (!logo) return null;
-
-  return `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${logo}`;
-}
-
-function SkillLogo({ name }) {
-  const logo = getSkillLogo(name);
-
-  if (!logo) {
-    return (
-      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-paper-sage font-mono text-[10px] font-semibold text-ink-muted">
-        {name.slice(0, 2).toUpperCase()}
-      </span>
-    );
-  }
-
-  return (
-    <img
-      src={logo}
-      alt=""
-      aria-hidden="true"
-      loading="lazy"
-      className="h-7 w-7 shrink-0 object-contain"
-    />
-  );
-}
+import Reveal from "./Reveal.jsx";
 
 function CardHeading({ icon: Icon, title, subtitle }) {
   return (
@@ -130,17 +47,13 @@ function BulletList({ items }) {
   );
 }
 
-function ChipList({ items, dashed = false }) {
+function ChipList({ items }) {
   return (
     <ul className="flex flex-wrap gap-2">
       {items.map((item) => (
         <li
           key={item}
-          className={
-            dashed
-              ? "rounded-lg border border-dashed border-forest/40 bg-forest/5 px-3 py-2 text-xs font-medium text-forest"
-              : "rounded-lg border border-line bg-paper-sage px-3 py-2 text-xs font-medium text-ink-soft"
-          }
+          className="rounded-lg border border-dashed border-forest/40 bg-forest/5 px-3 py-2 text-xs font-medium text-forest"
         >
           {item}
         </li>
@@ -152,7 +65,7 @@ function ChipList({ items, dashed = false }) {
 function SubHeading({ icon: Icon, children }) {
   return (
     <div className="mb-3 flex items-center gap-2">
-      {Icon && <Icon size={16} className="text-forest" aria-hidden="true" />}
+      <Icon size={16} className="text-forest" aria-hidden="true" />
       <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
         {children}
       </p>
@@ -160,12 +73,11 @@ function SubHeading({ icon: Icon, children }) {
   );
 }
 
-export default function Skills() {
-  const { familiar = [], improving = [], learning = [], softSkills = [] } =
-    skillExtras;
+const CARD =
+  "group rounded-2xl border border-line bg-paper p-6 transition-all duration-300 hover:-translate-y-1 hover:border-forest/30 hover:shadow-lg hover:shadow-ink/5";
 
-  const hasGrowth =
-    familiar.length > 0 || improving.length > 0 || learning.length > 0;
+export default function Skills() {
+  const { improving = [], learning = [], softSkills = [] } = skillExtras;
 
   return (
     <section id="skills" className="bg-paper-sage py-20 md:py-28">
@@ -173,110 +85,66 @@ export default function Skills() {
         {/* Section heading */}
         <Reveal>
           <div className="max-w-2xl">
-            <p className="eyebrow mb-3">— Skills & Expertise</p>
+            <p className="eyebrow mb-3">{skillsSection.eyebrow}</p>
 
             <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-             Technical & Professional Skills
+              {skillsSection.heading}
             </h2>
 
-            <p className="mt-4 text-sm leading-7 text-ink-muted">
-              {skillsNote}
+            <p className="mt-4 text-sm leading-7 text-ink-soft">
+              {skillsSection.description}
             </p>
           </div>
         </Reveal>
 
-        {/* Skill groups */}
         <Reveal delayMs={100}>
-          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {skillGroups.map((group) => {
-              const Icon = getGroupIcon(group.label);
+          <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3">
+            {/* Product design */}
+            <article className={CARD}>
+              <CardHeading
+                icon={Palette}
+                title={productDesign.title}
+                subtitle={productDesign.subtitle}
+              />
 
-              return (
-                <article
-                  key={group.label}
-                  className="group rounded-2xl border border-line bg-paper p-6 transition-all duration-300 hover:-translate-y-1 hover:border-forest/30 hover:shadow-lg hover:shadow-ink/5"
-                >
-                  <CardHeading
-                    icon={Icon}
-                    title={group.label}
-                    subtitle={`${group.items.length} technologies`}
-                  />
+              <BulletList items={productDesign.points} />
+            </article>
 
-                  <ul className="space-y-5">
-                    {group.items.map((item) => (
-                      <li key={item.name}>
-                        <div className="mb-2 flex items-center justify-between gap-3">
-                          <div className="flex min-w-0 items-center gap-3">
-                            <SkillLogo name={item.name} />
+            {/* Growth: improving and learning */}
+            <article className={CARD}>
+              <CardHeading
+                icon={Sparkles}
+                title="Always growing"
+                subtitle="What I'm working to get better at"
+              />
 
-                            <span className="truncate text-[13px] font-medium text-ink-soft">
-                              {item.name}
-                            </span>
-                          </div>
+              <div className="space-y-6">
+                {improving.length > 0 && (
+                  <div>
+                    <SubHeading icon={TrendingUp}>Currently improving</SubHeading>
+                    <BulletList items={improving} />
+                  </div>
+                )}
 
-                          <span className="shrink-0 font-mono text-xs tabular-nums text-forest">
-                            {item.level}%
-                          </span>
-                        </div>
-
-                        <ProgressBar value={item.level} />
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              );
-            })}
-
-            {/* Growth: improving, learning, familiar */}
-            {hasGrowth && (
-              <article className="group rounded-2xl border border-line bg-paper p-6 transition-all duration-300 hover:-translate-y-1 hover:border-forest/30 hover:shadow-lg hover:shadow-ink/5">
-                <CardHeading
-                  icon={Sparkles}
-                  title="Always growing"
-                  subtitle="What I'm working to get better at"
-                />
-
-                <div className="space-y-6">
-                  {improving.length > 0 && (
-                    <div>
-                      <SubHeading icon={TrendingUp}>
-                        Currently improving
-                      </SubHeading>
-                      <BulletList items={improving} />
-                    </div>
-                  )}
-
-                  {learning.length > 0 && (
-                    <div className="border-t border-line pt-6">
-                      <SubHeading icon={GraduationCap}>
-                        Currently learning
-                      </SubHeading>
-                      <ChipList items={learning} dashed />
-                    </div>
-                  )}
-
-                  {familiar.length > 0 && (
-                    <div className="border-t border-line pt-6">
-                      <SubHeading>Also familiar with</SubHeading>
-                      <ChipList items={familiar} />
-                    </div>
-                  )}
-                </div>
-              </article>
-            )}
+                {learning.length > 0 && (
+                  <div className="border-t border-line pt-6">
+                    <SubHeading icon={GraduationCap}>Currently learning</SubHeading>
+                    <ChipList items={learning} />
+                  </div>
+                )}
+              </div>
+            </article>
 
             {/* Soft skills */}
-            {softSkills.length > 0 && (
-              <article className="group rounded-2xl border border-line bg-paper p-6 transition-all duration-300 hover:-translate-y-1 hover:border-forest/30 hover:shadow-lg hover:shadow-ink/5">
-                <CardHeading
-                  icon={Users}
-                  title="Soft skills"
-                  subtitle="How I work with others"
-                />
+            <article className={CARD}>
+              <CardHeading
+                icon={Users}
+                title="Soft skills"
+                subtitle="How I work with others"
+              />
 
-                <BulletList items={softSkills} />
-              </article>
-            )}
+              <BulletList items={softSkills} />
+            </article>
           </div>
         </Reveal>
       </div>

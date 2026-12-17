@@ -206,60 +206,29 @@ export const experience = [
 
 /**
  * --------------------------------------------------
- * TECHNICAL SKILLS
+ * SKILLS SECTION ("How I work")
  * --------------------------------------------------
- * Levels are my own rough self-assessment (0-100), not
- * verified measurements.
+ * Tools and technologies live in `techMarquee` and `buildStack`.
+ * This section covers product thinking, growth and teamwork.
  */
 
-export const skillsNote =
-  "Technical skill levels are rough self-assessments, not formal measurements. They reflect my current experience and areas for growth.";
-export const skillGroups = [
-  {
-    label: "Frontend",
-    items: [
-      { name: "React", level: 80 },
-      { name: "Next.js", level: 70 },
-      { name: "TypeScript", level: 70 },
-      { name: "JavaScript", level: 90 },
-      { name: "HTML", level: 95 },
-      { name: "CSS", level: 90 },
-      { name: "Tailwind CSS", level: 85 },
-      { name: "Framer Motion", level: 60 },
-    ],
-  },
-  {
-    label: "Backend",
-    items: [
-      { name: "Node.js", level: 90 },
-      { name: "Express.js", level: 90 },
-      { name: "REST API Design", level: 90 },
-      { name: "Authentication & Authorization", level: 80 },
-      { name: "Socket.IO", level: 70 },
-    ],
-  },
-  {
-    label: "Databases & ORM",
-    items: [
-      { name: "MySQL & SQL", level: 85 },
-      { name: "PostgreSQL", level: 80 },
-      { name: "Redis", level: 75 },
-      { name: "MongoDB", level: 30 },
-      { name: "Prisma", level: 30 },
-    ],
-  },
-  {
-    label: "Tools & Deployment",
-    items: [
-      { name: "Git & GitHub", level: 75 },
-      { name: "Docker", level: 65 },
-      { name: "CI/CD", level: 50 },
-      { name: "Postman", level: 90 },
-      { name: "Vercel", level: 90 },
-      { name: "Railway", level: 90 },
-    ],
-  },
-];
+export const skillsSection = {
+  eyebrow: "— How I Work",
+  heading: "Beyond the code",
+  description:
+    "Product thinking, steady growth and teamwork. The tools I build with are listed just below.",
+};
+
+export const productDesign = {
+  title: "Product design",
+  subtitle: "Designing for the person using it",
+  points: [
+    "Mobile-first layouts with comfortable touch targets",
+    "Simple, step-by-step flows, like multi-step booking",
+    "Accessible, responsive interfaces with light and dark themes",
+    "Reusable components for consistent screens",
+  ],
+};
 
 export const skillExtras = {
   improving: [
@@ -268,16 +237,14 @@ export const skillExtras = {
     "Testing and performance optimization",
   ],
 
-  learning: [
-    "AI-Powered Application Development",
-  ],
+  learning: ["AI-Powered Application Development"],
 
   softSkills: [
-    "I communicate clearly and listen to different perspectives",
-    "I enjoy working with others and sharing ideas",
-    "I approach challenges with critical thinking and practical solutions",
-    "I adapt to new situations and stay open to learning",
-    "I manage my time well and take responsibility for my work",
+    "Communicate clearly and listen to other perspectives",
+    "Enjoy collaborating and sharing ideas",
+    "Solve problems with critical, practical thinking",
+    "Adapt quickly and stay open to learning",
+    "Manage my time and take ownership of my work",
   ],
 };
 
@@ -415,7 +382,7 @@ export const contact = {
   paragraph:
     "I’m looking for a junior full-stack developer role where I can contribute to real products, learn from experienced engineers and keep growing. Email is the best way to reach me.",
   links: [
-    { label: "Email Me", href: "mailto:ccodework24@gmail.com" },
+    { label: "Email Me", href: "mailto:vikramrai2401@gmail.com" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/vikram-rai-8679a3357/" },
     { label: "GitHub", href: "https://github.com/Vikram-Rai0" },
   ],
@@ -434,27 +401,8 @@ export const footer = {
   links: [
     { label: "GitHub", href: "https://github.com/Vikram-Rai0" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/vikram-rai-8679a3357/" },
-    { label: "Email", href: "mailto:ccodework24@gmail.com" },
+    { label: "Email", href: "mailto:vikramrai2401@gmail.com" },
   ],
 
   builtWith: "Next.js, PostgreSQL and Tailwind CSS",
 };
-
-
-/**
- * --------------------------------------------------
- * SITE CONTENT CONFIG
- * --------------------------------------------------
- *
- * All visitor-facing portfolio content lives here.
- * Components handle presentation; this file controls
- * the words, links and ordering.
- *
- * Positioning:
- * Junior Full-Stack Developer focused on reliable web
- * applications: React frontends, Node.js/Express APIs,
- * relational databases, authentication and caching.
- *
- * --------------------------------------------------
- */
-
