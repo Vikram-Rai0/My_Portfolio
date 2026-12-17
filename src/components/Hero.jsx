@@ -1,4 +1,4 @@
-import { hero } from "@/data/content";
+import { hero } from "@/data/content.js";
 import Image from "next/image";
 
 export default function Hero() {

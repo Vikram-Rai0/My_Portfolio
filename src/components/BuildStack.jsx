@@ -1,6 +1,6 @@
 
-import { buildStack } from "@/data/content";
-import Reveal from "./Reveal";
+import { buildStack } from "@/data/content.js";
+import Reveal from "./Reveal.jsx";
 
 import {
   Code2,

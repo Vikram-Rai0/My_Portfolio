@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { siteMeta } from "@/data/content";
-import Footer from "../Footer";
+import { siteMeta } from "@/data/content.js";
+import Footer from "../Footer.jsx";
 import ThemeToggle from "../ThemeToggle";
 
 /** Shared shell for project pages: sticky header with back link, theme toggle and footer. */

@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { db } from "@/lib/db";
-import { buildStack } from "@/data/content";
+import { buildStack } from "@/data/content.js";
 
 const pad = (n) => String(n).padStart(2, "0");
 

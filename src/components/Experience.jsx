@@ -1,5 +1,5 @@
-import { experience } from "@/data/content";
-import Reveal from "./Reveal";
+import { experience } from "@/data/content.js";
+import Reveal from "./Reveal.jsx";
 
 export default function Experience() {
   return (

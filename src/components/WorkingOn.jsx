@@ -1,5 +1,5 @@
-import { currentlyWorking } from "@/data/content";
-import Reveal from "./Reveal";
+import { currentlyWorking } from "@/data/content.js";
+import Reveal from "./Reveal.jsx";
 
 function Column({ label, items, dashed = false }) {
   return (

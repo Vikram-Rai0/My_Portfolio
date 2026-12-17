@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import ProjectCard from "./ProjectCard";
-import Reveal from "./Reveal";
+import ProjectCard from "./ProjectCard.jsx";
+import Reveal from "./Reveal.jsx";
 
 function ArrowButton({ direction, disabled, onClick }) {
   const isPrev = direction === "prev";

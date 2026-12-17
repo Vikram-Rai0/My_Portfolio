@@ -1,4 +1,4 @@
-import { footer } from "@/data/content";
+import { footer } from "@/data/content.js";
 import { linkProps } from "@/lib/links";
 
 export default function Footer() {

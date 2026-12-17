@@ -1,16 +1,16 @@
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import TechStrip from "@/components/TechStrip";
-import SelectedWork from "@/components/SelectedWork";
-import About from "@/components/About";
-import Experience from "@/components/Experience";
-import Skills from "@/components/Skills";
+import Navbar from "@/components/Navbar.jsx";
+import Hero from "@/components/Hero.jsx";
+import TechStrip from "@/components/TechStrip.jsx";
+import SelectedWork from "@/components/SelectedWork.jsx";
+import About from "@/components/About.jsx";
+import Experience from "@/components/Experience.jsx";
+import Skills from "@/components/Skills.jsx";
 import BuildStack from "@/components/BuildStack";
 import WorkingOn from "@/components/WorkingOn";
 import GitHubActivity from "@/components/GitHubActivity";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import { developerPresenceLinks, github } from "@/data/content";
+import Contact from "@/components/Contact.jsx";
+import Footer from "@/components/Footer.jsx";
+import { developerPresenceLinks, github } from "@/data/content.js";
 import { getFeaturedProjects } from "@/lib/projects";
 import { SITE_DESCRIPTION, siteUrl } from "@/lib/site";
 

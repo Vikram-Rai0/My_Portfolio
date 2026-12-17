@@ -1,4 +1,4 @@
-import { github } from "@/data/content";
+import { github } from "@/data/content.js";
 
 const HOUR = 60 * 60;
 

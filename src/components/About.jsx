@@ -1,5 +1,5 @@
-import { aboutIntro, mindsetPillars } from "@/data/content";
-import Reveal from "./Reveal";
+import { aboutIntro, mindsetPillars } from "@/data/content.js";
+import Reveal from "./Reveal.jsx";
 
 export default function About() {
   return (

@@ -1,7 +1,7 @@
-import { contact } from "@/data/content";
+import { contact } from "@/data/content.js";
 import { linkProps } from "@/lib/links";
 import ContactForm from "./ContactForm";
-import Reveal from "./Reveal";
+import Reveal from "./Reveal.jsx";
 import { Mail, FileText, ArrowUpRight } from "lucide-react";
 
 const contactIcons = {

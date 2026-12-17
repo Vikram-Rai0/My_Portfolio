@@ -1,8 +1,8 @@
 
-import { developerPresenceLinks, github } from "@/data/content";
+import { developerPresenceLinks, github } from "@/data/content.js";
 import { linkProps } from "@/lib/links";
 import { getGitHubData } from "@/lib/github";
-import Reveal from "./Reveal";
+import Reveal from "./Reveal.jsx";
 import ScrollToEnd from "./ScrollToEnd";
 
 const LEVEL_CLASSES = [

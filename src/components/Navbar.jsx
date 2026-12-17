@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { navLinks, siteMeta } from "@/data/content";
+import { navLinks, siteMeta } from "@/data/content.js";
 import { linkProps } from "@/lib/links";
 import ThemeToggle from "./ThemeToggle";
 
