@@ -1,5 +1,6 @@
 import { Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
+import ThemeScript from "@/components/ThemeScript";
 import {
   OG_DESCRIPTION,
   SITE_DESCRIPTION,
@@ -56,22 +57,6 @@ export const viewport = {
   colorScheme: "light dark",
 };
 
-// Runs before first paint: applies the saved or system theme so there is no flash.
-const themeScript = `(function () {
-  try {
-    var theme = null;
-    try { theme = localStorage.getItem("portfolio-theme"); } catch (e) {}
-    if (theme !== "light" && theme !== "dark") {
-      theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    }
-    var root = document.documentElement;
-    if (theme === "dark") root.classList.add("dark");
-    root.style.colorScheme = theme;
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#111714" : "#ffffff");
-  } catch (e) {}
-})();`;
-
 export default function RootLayout({ children }) {
   return (
     <html
@@ -81,7 +66,7 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <ThemeScript />
       </head>
       {/* Browser extensions (e.g. ColorZilla) add attributes to <body> before React loads. */}
       <body suppressHydrationWarning>{children}</body>
