@@ -19,6 +19,18 @@ zod · JWT-cookie admin auth (`jose` + `bcryptjs`) · Vercel Blob (images) · Re
 | SEO | Metadata API, OpenGraph/Twitter, `sitemap.xml`, `robots.txt`, JSON-LD `Person` |
 | Theme | System preference + localStorage, applied by an inline script before first paint (no flash) |
 
+## Featured project: IncidentFlow
+
+IncidentFlow is a real-time incident coordination platform included in the portfolio. It demonstrates
+server-authoritative responders and admin workflows for a shared incident room:
+
+* Email/password accounts, bcrypt password hashes, secure refresh cookies and short-lived access tokens
+* Admin registration through `ADMIN_INVITE_CODE`, plus password reset and token invalidation
+* Server-enforced incident access, status transitions and task ownership
+* Atomic task claiming, live presence, timeline events, decisions and discussion
+* Resolution notes and post-incident summaries
+* Next.js, React, TypeScript, Node.js, Express 5, Socket.IO, PostgreSQL and Prisma
+
 ## Project structure
 
 ```

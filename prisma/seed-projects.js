@@ -57,18 +57,20 @@ export const projects = [
     id: "incident-flow",
     index: "02",
     year: "2026",
+    status: "In active development",
     title: "IncidentFlow",
 
     description:
-      "A real-time incident management system where responders and admins coordinate on live incidents, built to explore state management, concurrency and role-based access in a full-stack TypeScript codebase.",
+      "A real-time incident coordination platform where responders investigate live incidents, claim tasks, record decisions and resolve operational issues. The backend enforces account access, incident permissions, task ownership and status transitions, then pushes authoritative updates to every connected client.",
 
     highlights: [
-      "JWT authentication",
-      "Atomic task claiming, so two responders can't take the same task",
-      "Incident state machine with controlled status transitions",
-      "Restricted access: only added responders and admins can open an incident",
-      "Real-time sync across clients with Socket.IO",
-      "PostgreSQL (Prisma) and Redis behind a Node.js/Express API",
+      "Admin and responder accounts with invite-code registration",
+      "Access and refresh tokens with secure, server-authoritative sessions",
+      "Atomic task claiming and ownership-controlled completion",
+      "Incident state machine with enforced status transitions",
+      "Live presence, snapshots and real-time incident room updates",
+      "Resolution notes, decisions, discussion and post-incident summaries",
+      "PostgreSQL with Prisma and Redis-backed local infrastructure",
     ],
 
     stack: ["Next.js", "TypeScript", "Node.js", "Express.js", "PostgreSQL", "Redis", "Socket.IO", "Tailwind CSS"],
@@ -174,6 +176,44 @@ export const projectTechnicalDetails = {
       title: "Engineering Trade-offs",
       description:
         "Booking operations favour strong consistency over squeezing every database call. Redis is used where caching helps without risking booking correctness.",
+    },
+  },
+
+  "incident-flow": {
+    architecture: {
+      title: "System Architecture",
+      description:
+        "A Next.js frontend communicates with an Express 5 and Socket.IO API. PostgreSQL stores incident, task and timeline data through Prisma 7, while short-lived JWT access tokens, httpOnly refresh cookies and server middleware protect operations.",
+    },
+    authentication: {
+      title: "Authentication & Authorization",
+      description:
+        "Accounts use bcrypt password hashes and 15-minute access tokens. Refresh cookies last seven days, password resets invalidate every token through tokenVersion, and admin registration requires the invite code.",
+    },
+    concurrency: {
+      title: "Atomic Task Claims",
+      description:
+        "Task claiming is resolved on the backend as an atomic operation. Concurrent responders may compete, but exactly one owner succeeds and the conflict is reported to the others.",
+    },
+    stateMachine: {
+      title: "Incident State Machine",
+      description:
+        "The server defines legal incident transitions across Detected, Acknowledged, Investigating, Identified, Mitigating, Resolved and Closed, including two controlled paths back to Investigating.",
+    },
+    realtime: {
+      title: "Realtime Consistency",
+      description:
+        "Socket.IO rooms receive live timeline, task, presence and incident updates. Join and reconnect paths request a full server snapshot so clients recover from missed events.",
+    },
+    security: {
+      title: "Security & Session Safety",
+      description:
+        "Zod validates API input, login and reset flows are rate limited, reset tokens are hashed and expire after 30 minutes, and logout or reset invalidates all sessions for a user.",
+    },
+    reporting: {
+      title: "Resolution Reporting",
+      description:
+        "Resolution requires a written note. The summary derives duration, acknowledgement latency, time per phase, active ownership, decisions and task activity from server-side incident records.",
     },
   },
 

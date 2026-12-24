@@ -250,71 +250,84 @@ export const projectDetails = {
   },
 
   "incident-flow": {
-    tagline: "A real-time incident management system built in full-stack TypeScript.",
+    tagline: "Real-time incident coordination with server-authoritative access and workflows.",
 
     overview: [
-      "IncidentFlow is a real-time incident management system where responders and admins coordinate on live incidents. The frontend is built with Next.js (App Router) and the API with Node.js and Express, both in TypeScript. PostgreSQL (through Prisma) and Redis sit behind the API, and Socket.IO keeps connected clients in sync.",
-      "It was built as a learning project to explore state management, concurrency and role-based access in a full-stack TypeScript codebase.",
+      "IncidentFlow is a real-time incident coordination platform where responders join a shared room to investigate, claim tasks, record decisions and resolve incidents. The Next.js frontend communicates with a Node.js and Express API, and Socket.IO keeps every connected client synchronized.",
+      "The backend is authoritative: authentication, role checks, incident access, task ownership and legal status transitions are enforced on the server rather than trusted to the client.",
     ],
 
     features: [
       {
+        title: "Accounts and admin access",
+        text: "Email and password accounts, bcrypt password hashing, invite-code admin registration, refreshable sessions and password reset links that invalidate every existing token.",
+      },
+      {
         title: "Atomic task claiming",
-        text: "Only one responder can claim a task, even when several try at the same time.",
+        text: "At most one responder can claim a task. Concurrent claims are resolved atomically, with the winning claimant reported to the losing client.",
       },
       {
         title: "Incident state machine",
-        text: "Status changes follow controlled transitions, so an incident can't jump to an invalid state.",
+        text: "Detected, Acknowledged, Investigating, Identified, Mitigating, Resolved and Closed statuses follow server-enforced transitions.",
       },
       {
         title: "Restricted access",
-        text: "Only responders added to an incident, and admins, can open it.",
+        text: "Only responders and admins can open incidents. The creator becomes the first responder, and teammates are added by email.",
       },
       {
         title: "Real-time sync",
-        text: "Socket.IO keeps connected clients in sync as incidents change.",
+        text: "Live presence, timeline updates, task state, decisions and discussion stay synchronized through Socket.IO snapshots and broadcasts.",
+      },
+      {
+        title: "Resolution and review",
+        text: "Resolution requires a written note. The summary reports duration, acknowledgement time, phase timing, ownership, decisions and completed work.",
       },
     ],
 
     problem: [
-      "Live incidents involve several people changing the same data at the same time. Without safeguards, two responders can take the same task, an incident can jump to an invalid status, or someone without access can open an incident.",
+      "Live incident response involves many people changing shared operational state at the same time. Without server-side safeguards, simultaneous task claims can conflict, invalid status changes can corrupt the lifecycle, and incident details can be exposed to the wrong users.",
     ],
 
     objectives: [
-      "Authenticate users with JWT.",
-      "Make task claiming atomic, so two responders can't take the same task.",
-      "Control incident status changes through an explicit state machine.",
-      "Restrict incident access to added responders and admins.",
-      "Keep connected clients in sync in real time.",
+      "Provide secure accounts with short-lived access tokens and revocable sessions.",
+      "Restrict incident access by responder membership and administrator role.",
+      "Make task claiming atomic and task completion owner-controlled.",
+      "Enforce incident status transitions through an explicit server state machine.",
+      "Keep all participants synchronized during joins, reconnects and live updates.",
+      "Capture resolution notes and produce an actionable post-incident summary.",
     ],
 
-    alsoUsed: ["Prisma", "Zustand"],
+    alsoUsed: ["Prisma", "Zustand", "Zod", "bcrypt", "jsonwebtoken", "cookie-parser", "Resend"],
 
     architecture: {
       summary:
-        "A monorepo with a Next.js (App Router) frontend and a Node.js and Express API, both in TypeScript. PostgreSQL, accessed through Prisma, stores application data, Redis sits behind the API, and Socket.IO pushes live changes to connected clients. JWT authentication protects API access, and Zustand manages client-side state.",
+        "A TypeScript npm-workspaces monorepo contains a Next.js App Router frontend and an Express 5 with Socket.IO backend. PostgreSQL stores durable incident data through Prisma 7, while JWT access tokens, refresh cookies and server-side role and access checks protect the API.",
       layers: [
         {
           name: "Frontend",
-          text: "Next.js (App Router) with TypeScript and Tailwind CSS, using Zustand for client state. Includes a dashboard, a create-incident form and a live incident room.",
+          text: "Next.js (App Router), React, Tailwind CSS and Zustand provide the dashboard, incident list, registration flows and live room UI.",
         },
         {
           name: "API",
-          text: "Node.js and Express: JWT authentication, role-based access to incidents, and the rules for task claiming and status changes.",
+          text: "Express and Zod validate requests; JWT, bcrypt and token versioning handle sessions; incident access, state transitions and task ownership are enforced in the backend.",
         },
-        { name: "Data", text: "PostgreSQL through Prisma, with Redis behind the API." },
-        { name: "Real time", text: "Socket.IO keeps connected clients in sync." },
+        { name: "Data", text: "PostgreSQL 16 through Prisma 7. Docker Compose also provisions Redis for local infrastructure." },
+        { name: "Real time", text: "Socket.IO authenticates rooms and broadcasts authoritative updates; reconnecting clients receive a full snapshot." },
       ],
     },
 
     process: [
       {
-        title: "Backend rules",
-        text: "JWT authentication, atomic task claiming, the incident state machine and the Socket.IO wiring were built as the core of the API.",
+        title: "Backend-first authority",
+        text: "Authentication, incident permissions, task claiming, status transitions and resolution rules were implemented in the API as the source of truth.",
       },
       {
-        title: "Frontend on top",
-        text: "A dashboard, a create-incident form and a live incident room were built on top, with real-time sync between clients.",
+        title: "Realtime room interface",
+        text: "The dashboard, incident list and live room were then built with Socket.IO and Zustand to reflect server events and snapshots.",
+      },
+      {
+        title: "Review and recovery",
+        text: "Password-reset and session invalidation flows, resolution notes and the summary view complete the operational lifecycle.",
       },
     ],
 
@@ -349,8 +362,12 @@ export const projectDetails = {
 
       decisions: [
         {
-          title: "Restricted access, no auto-join",
-          text: "Only people added to an incident, and admins, can open it. Opening the room doesn't add anyone automatically.",
+          title: "Admin and responder roles",
+          text: "Responder and admin accounts have distinct access. Admin registration requires an invite code, and incident access is enforced by membership and role on the backend.",
+        },
+        {
+          title: "Server-authoritative workflows",
+          text: "The API owns access rules, status transitions and task operations rather than relying on the client to enforce or display them.",
         },
         {
           title: "Next.js over Vite",
