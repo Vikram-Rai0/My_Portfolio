@@ -15,6 +15,3 @@ if (!password || password.length < 10) {
 const hash = await bcrypt.hash(password, 12);
 console.log("\nAdd this to your .env (and to your Vercel environment variables):\n");
 console.log(`ADMIN_PASSWORD_HASH_B64=${Buffer.from(hash).toString("base64")}\n`);
-
-
-// 'vikramAdmin2026'

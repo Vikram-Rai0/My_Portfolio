@@ -72,11 +72,21 @@ export async function requireAdmin() {
 /** Checks the single admin account configured through env vars. */
 export async function checkCredentials(email, password) {
   const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
-  const hashB64 = process.env.ADMIN_PASSWORD_HASH_B64;
+  let hashB64 = process.env.ADMIN_PASSWORD_HASH_B64?.trim();
 
   if (!adminEmail || !hashB64) return false;
 
-  const hash = Buffer.from(hashB64, "base64").toString("utf8");
+  // Vercel/hosts may preserve quotes or surrounding whitespace when a value is pasted.
+  if (
+    (hashB64.startsWith('"') && hashB64.endsWith('"')) ||
+    (hashB64.startsWith("'") && hashB64.endsWith("'"))
+  ) {
+    hashB64 = hashB64.slice(1, -1).trim();
+  }
+
+  const hash = Buffer.from(hashB64, "base64").toString("utf8").trim();
+  if (!/^\$2[aby]\$\d{2}\$/.test(hash)) return false;
+
   const emailOk = email.trim().toLowerCase() === adminEmail;
   // Always run bcrypt so response time doesn't reveal whether the email matched.
   const passwordOk = await bcrypt.compare(password, hash);

@@ -117,7 +117,9 @@ if a key or type is wrong. Screenshots: use **Upload image** (Vercel Blob) or pa
 1. Push the repo to GitHub and import it in **Vercel**. The `vercel-build` script runs
    `prisma migrate deploy && next build` automatically.
 2. Add the environment variables above in Vercel (Production + Preview). In the Vercel dashboard
-   paste values as-is (no quoting).
+   paste values as-is (no quoting). After adding or changing `ADMIN_EMAIL`,
+   `ADMIN_PASSWORD_HASH_B64`, or `AUTH_SECRET`, redeploy the Production deployment. Vercel does
+   not add new environment-variable values to an already running deployment.
 3. Vercel → **Storage → Blob → Create** and connect it to the project (adds `BLOB_READ_WRITE_TOKEN`).
 4. After the first deploy, seed once from your machine against the production database:
    `DATABASE_URL="<prod url>" npx prisma db seed`
