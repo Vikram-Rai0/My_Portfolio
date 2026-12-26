@@ -64,13 +64,12 @@ export const projects = [
       "A real-time incident coordination platform where responders investigate live incidents, claim tasks, record decisions and resolve operational issues. The backend enforces account access, incident permissions, task ownership and status transitions, then pushes authoritative updates to every connected client.",
 
     highlights: [
-      "Admin and responder accounts with invite-code registration",
-      "Access and refresh tokens with secure, server-authoritative sessions",
-      "Atomic task claiming and ownership-controlled completion",
-      "Incident state machine with enforced status transitions",
-      "Live presence, snapshots and real-time incident room updates",
-      "Resolution notes, decisions, discussion and post-incident summaries",
-      "PostgreSQL with Prisma and Redis-backed local infrastructure",
+      "JWT authentication",
+      "Atomic task claiming, so two responders can't take the same task",
+      "Incident state machine with controlled status transitions",
+      "Restricted access: only added responders and admins can open an incident",
+      "Real-time sync across clients with Socket.IO",
+      "PostgreSQL (Prisma) and Redis behind a Node.js/Express API",
     ],
 
     stack: ["Next.js", "TypeScript", "Node.js", "Express.js", "PostgreSQL", "Redis", "Socket.IO", "Tailwind CSS"],
