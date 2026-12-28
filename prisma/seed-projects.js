@@ -11,8 +11,8 @@
  * liveHref is optional. Projects without a public
  * deployment simply show the GitHub link.
  *
- * images: up to 5 screenshots per project, stored in
- * public/projects/<project-id>/1.jpg ... 5.jpg
+ * images: screenshots per project, stored in
+ * public/projects/<project-id>/.
  * (about 1600x1000). Missing images fall back to the
  * project illustration.
  */
@@ -45,11 +45,18 @@ export const projects = [
     githubHref: "https://github.com/Vikram-Rai0/AlleyOops",
     visual: "availability",
     images: [
-      "/projects/alleyoops/1.jpg",
-      "/projects/alleyoops/2.jpg",
-      "/projects/alleyoops/3.jpg",
-      "/projects/alleyoops/4.jpg",
-      "/projects/alleyoops/5.jpg",
+      "/projects/alleyoops/A1-homepage.png",
+      "/projects/alleyoops/A2-gallery.png",
+      "/projects/alleyoops/A3-customer-details.png",
+      "/projects/alleyoops/A4-sport-and-time.png",
+      "/projects/alleyoops/A5-booking-review.png",
+      "/projects/alleyoops/A6-payment.png",
+      "/projects/alleyoops/A7-confirmation.png",
+      "/projects/alleyoops/A8-admin-dashboard.png",
+      "/projects/alleyoops/A9-admin-bookings.png",
+      "/projects/alleyoops/A10-admin-courts.png",
+      "/projects/alleyoops/A11-admin-time-slots.png",
+      "/projects/alleyoops/A12-admin-gallery.png",
     ],
   },
 
