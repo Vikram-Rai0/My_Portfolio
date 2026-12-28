@@ -59,6 +59,7 @@ const detailsSchema = z
       .strict()
       .optional(),
     process: z.array(textItem).optional(),
+    handoff: z.array(z.string()).optional(),
     challenges: z
       .array(
         z.object({
@@ -74,6 +75,7 @@ const detailsSchema = z
         decisions: z.array(textItem).optional(),
         implementation: z.array(textItem).optional(),
         lessons: z.array(z.string()).optional(),
+        handoff: z.array(z.string()).optional(),
       })
       .strict()
       .optional(),

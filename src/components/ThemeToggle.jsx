@@ -5,15 +5,6 @@ import { useEffect, useState } from "react";
 const STORAGE_KEY = "portfolio-theme";
 const THEME_COLORS = { light: "#ffffff", dark: "#111714" };
 
-function readStoredTheme() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    return saved === "light" || saved === "dark" ? saved : null;
-  } catch {
-    return null;
-  }
-}
-
 function applyTheme(theme) {
   const root = document.documentElement;
   root.classList.toggle("dark", theme === "dark");
@@ -34,29 +25,11 @@ export default function ThemeToggle({ className = "" }) {
 
   useEffect(() => {
     setTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
-
-    // Follow the system theme until the visitor manually chooses one.
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-
-    const handleSystemTheme = (event) => {
-      if (readStoredTheme()) return;
-      const next = event.matches ? "dark" : "light";
-      applyTheme(next);
-      setTheme(next);
-    };
-
-    mediaQuery.addEventListener("change", handleSystemTheme);
-    return () => mediaQuery.removeEventListener("change", handleSystemTheme);
   }, []);
 
   const toggleTheme = () => {
     const current = document.documentElement.classList.contains("dark") ? "dark" : "light";
     const next = current === "dark" ? "light" : "dark";
-    const root = document.documentElement;
-
-    // Smooth colour change only while toggling.
-    root.classList.add("theme-transition");
-    window.setTimeout(() => root.classList.remove("theme-transition"), 350);
 
     try {
       localStorage.setItem(STORAGE_KEY, next);
@@ -76,33 +49,26 @@ export default function ThemeToggle({ className = "" }) {
     <button
       type="button"
       onClick={toggleTheme}
-      className={`flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink transition-colors hover:bg-paper-sage ${className}`}
+      className={`relative flex h-8 w-16 items-center rounded-full border border-line bg-paper-sage p-1 text-ink transition-colors hover:border-forest/50 ${className}`}
       aria-label={label}
       title={label}
+      aria-pressed={theme === "dark"}
     >
-      {/* Sun: shown in dark mode */}
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        className="hidden h-5 w-5 dark:block"
+      <span className="flex w-full items-center justify-between px-1.5" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="h-3.5 w-3.5 text-forest">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="h-3.5 w-3.5 text-ink-muted">
+          <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
+        </svg>
+      </span>
+      <span
         aria-hidden="true"
-      >
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
-      </svg>
-      {/* Moon: shown in light mode */}
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        className="h-5 w-5 dark:hidden"
-        aria-hidden="true"
-      >
-        <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
-      </svg>
+        className={`theme-toggle-knob absolute left-[3px] top-[3px] h-6 w-6 rounded-full bg-paper shadow-[0_2px_8px_rgba(20,21,26,0.18)] dark:bg-forest-light ${
+          theme === "dark" ? "translate-x-8" : "translate-x-0"
+        }`}
+      />
     </button>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { navLinks, siteMeta } from "@/data/content.js";
 import { linkProps } from "@/lib/links";
 import ThemeToggle from "./ThemeToggle";
@@ -8,6 +8,47 @@ import Magnetic from "./Magnetic";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState(navLinks[0]?.href ?? "");
+  const tabsRef = useRef(null);
+  const tabRefs = useRef(new Map());
+  const [activeTabStyle, setActiveTabStyle] = useState({ left: 0, width: 0 });
+
+  useEffect(() => {
+    const sections = navLinks
+      .map((link) => document.querySelector(link.href))
+      .filter(Boolean);
+
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible[0]?.target.id) {
+          setActiveHref(`#${visible[0].target.id}`);
+        }
+      },
+      { rootMargin: "-20% 0px -55%", threshold: [0.05, 0.15, 0.35] }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const tab = tabRefs.current.get(activeHref);
+    const tabs = tabsRef.current;
+    if (!tab || !tabs) return;
+
+    const tabsRect = tabs.getBoundingClientRect();
+    const tabRect = tab.getBoundingClientRect();
+    setActiveTabStyle({
+      left: tabRect.left - tabsRect.left,
+      width: tabRect.width,
+    });
+  }, [activeHref]);
 
   // Lock page scrolling while the mobile menu is open.
   useEffect(() => {
@@ -50,7 +91,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/70 bg-paper/90 backdrop-blur">
+    <header className="sticky top-0 z-50 backdrop-blur-xl">
       <nav
         className="container-page flex h-16 items-center justify-between md:h-20"
         aria-label="Primary"
@@ -58,18 +99,62 @@ export default function Navbar() {
         <a
           href="#top"
           onClick={handleLinkClick}
-          className="font-mono text-[13px] font-medium uppercase tracking-widest2 text-ink"
+          className="whitespace-nowrap font-mono text-[13px] font-medium uppercase tracking-widest2 text-ink"
         >
           {siteMeta.name}
         </a>
 
         {/* Desktop navigation */}
-        <ul className="hidden items-center gap-5 md:flex lg:gap-8">
+        <ul
+          ref={tabsRef}
+          className="nav-tabs hidden items-center md:flex"
+          onMouseLeave={() => {
+            const tab = tabRefs.current.get(activeHref);
+            const tabs = tabsRef.current;
+            if (!tab || !tabs) return;
+            const tabsRect = tabs.getBoundingClientRect();
+            const tabRect = tab.getBoundingClientRect();
+            setActiveTabStyle({
+              left: tabRect.left - tabsRect.left,
+              width: tabRect.width,
+            });
+          }}
+        >
+          <span
+            aria-hidden="true"
+            className="nav-active-indicator"
+            style={activeTabStyle}
+          />
           {navLinks.map((link) => (
-            <li key={link.href}>
+            <li key={link.href} className="relative z-10">
               <a
+                ref={(node) => {
+                  if (node) tabRefs.current.set(link.href, node);
+                  else tabRefs.current.delete(link.href);
+                }}
                 href={link.href}
-                className="font-mono text-[13px] text-ink-soft transition-colors hover:text-ink"
+                onClick={() => setActiveHref(link.href)}
+                onMouseEnter={(event) => {
+                  const tab = event.currentTarget;
+                  const tabsRect = tabsRef.current?.getBoundingClientRect();
+                  const tabRect = tab.getBoundingClientRect();
+                  if (tabsRect) {
+                    setActiveTabStyle({
+                      left: tabRect.left - tabsRect.left,
+                      width: tabRect.width,
+                    });
+                  }
+                }}
+                onMouseMove={(event) => {
+                  const rect = event.currentTarget.getBoundingClientRect();
+                  event.currentTarget.style.setProperty(
+                    "--spotlight-x",
+                    `${event.clientX - rect.left}px`
+                  );
+                }}
+                className={`nav-tab font-mono text-[12px] ${
+                  activeHref === link.href ? "nav-tab-active text-ink" : "text-ink-soft"
+                }`}
               >
                 {link.label}
               </a>
@@ -122,15 +207,22 @@ export default function Navbar() {
       <div
         id="mobile-menu"
         hidden={!isOpen}
-        className="border-t border-line bg-paper px-6 pb-8 pt-4 md:hidden"
+        className="border-t border-line px-6 pb-8 pt-4 backdrop-blur-xl md:hidden"
       >
         <ul className="flex flex-col gap-1">
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                onClick={handleLinkClick}
-                className="block py-3 font-mono text-sm uppercase tracking-wide text-ink-soft transition-colors hover:text-ink"
+                onClick={() => {
+                  setActiveHref(link.href);
+                  handleLinkClick();
+                }}
+                className={`nav-mobile-tab block rounded-xl px-4 py-3 font-mono text-sm uppercase tracking-wide transition-all ${
+                  activeHref === link.href
+                    ? "bg-paper-sage text-ink"
+                    : "text-ink-soft hover:bg-paper-sage/60 hover:text-ink"
+                }`}
               >
                 {link.label}
               </a>

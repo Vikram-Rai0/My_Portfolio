@@ -135,7 +135,7 @@ export default function ProjectForm({ project }) {
         label="Case-study content (JSON)"
         name="details"
         error={errors.details}
-        hint="overview, problem, objectives, features, alsoUsed, architecture, process, challenges, caseStudy, technicalNotes."
+        hint="overview, problem, objectives, features, alsoUsed, architecture, process, handoff, challenges, caseStudy, technicalNotes."
       >
         <textarea
           id="details"

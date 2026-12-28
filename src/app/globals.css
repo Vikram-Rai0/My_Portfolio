@@ -65,6 +65,88 @@
 }
 
 @layer components {
+  .nav-tabs {
+    position: relative;
+    gap: 2px;
+    height: 46px;
+    padding: 4px;
+    border-radius: 999px;
+  }
+
+  .nav-active-indicator {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    border-radius: 999px;
+    box-shadow:
+      0 8px 18px -12px rgb(var(--ink) / 0.55),
+      inset 0 1px rgb(var(--paper) / 0.9);
+    transition:
+      left 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding-inline: 10px;
+    overflow: hidden;
+    border-radius: 999px;
+    transition:
+      color 220ms ease,
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-tab::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      34px circle at var(--spotlight-x, 50%) 50%,
+      rgb(var(--forest-soft) / 0.32),
+      transparent 72%
+    );
+    transition: opacity 180ms ease;
+  }
+
+  .nav-tab::after {
+    content: "";
+    position: absolute;
+    left: 26%;
+    right: 26%;
+    bottom: 3px;
+    height: 1.5px;
+    border-radius: 999px;
+    background: rgb(var(--forest));
+    transform: scaleX(0);
+    transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-tab:hover::before {
+    opacity: 1;
+  }
+
+  .nav-tab:hover {
+    color: rgb(var(--ink));
+    transform: translateY(-1px);
+  }
+
+  .nav-tab-active::after {
+    transform: scaleX(1);
+  }
+
+  .nav-mobile-tab {
+    transform: translateX(0);
+  }
+
+  .nav-mobile-tab:active {
+    transform: scale(0.98);
+  }
+
   /* Proficiency bars grow in when their Reveal wrapper becomes visible. */
   .skill-bar-fill {
     transform: scaleX(0);
@@ -114,13 +196,9 @@ select:focus {
 
 /* Smooth colour change, applied only while the theme is being toggled. */
 @media (prefers-reduced-motion: no-preference) {
-  .theme-transition,
-  .theme-transition *,
-  .theme-transition *::before,
-  .theme-transition *::after {
-    transition-property: background-color, border-color, color, fill, stroke;
-    transition-duration: 250ms !important;
-    transition-timing-function: ease !important;
+  .theme-toggle-knob {
+    transform-origin: center;
+    transition: transform 430ms cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 }
 

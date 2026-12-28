@@ -74,6 +74,11 @@ export default async function CaseStudy({ params }) {
   } = bundle;
 
   const challenges = details.challenges ?? [];
+  const handoff =
+    details.handoff ??
+    caseStudy.handoff ??
+    caseStudy.lessons ??
+    [];
 
   const sections = [
     {
@@ -138,10 +143,10 @@ export default async function CaseStudy({ params }) {
       body: <NumberedList items={details.process ?? []} />,
     },
     {
-      id: "lessons",
-      title: "Lessons learned",
-      show: caseStudy.lessons?.length,
-      body: <BulletList items={caseStudy.lessons ?? []} />,
+      id: "handoff",
+      title: "Handoff",
+      show: handoff.length,
+      body: <BulletList items={handoff} />,
     },
   ].filter((section) => section.show);
 
