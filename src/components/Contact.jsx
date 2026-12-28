@@ -2,6 +2,7 @@ import { contact } from "@/data/content.js";
 import { linkProps } from "@/lib/links";
 import ContactForm from "./ContactForm";
 import Reveal from "./Reveal.jsx";
+import Magnetic from "./Magnetic";
 import { Mail, FileText, ArrowUpRight } from "lucide-react";
 
 const contactIcons = {
@@ -64,20 +65,21 @@ export default function Contact() {
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
               {contact.links.map((link, i) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  {...linkProps(link.href)}
-                  aria-label={link.label}
-                  className={`inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 font-mono text-[12px] uppercase tracking-wide transition-all duration-300 hover:-translate-y-0.5 ${
-                    i === 0
-                      ? "bg-ink text-paper hover:opacity-85"
-                      : "border border-line text-ink-soft hover:border-ink hover:text-ink"
-                  }`}
-                >
-                  {getContactIcon(link.label)}
-                  <span>{link.label}</span>
-                </a>
+                <Magnetic key={link.label}>
+                  <a
+                    href={link.href}
+                    {...linkProps(link.href)}
+                    aria-label={link.label}
+                    className={`inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 font-mono text-[12px] uppercase tracking-wide transition-all duration-300 hover:-translate-y-0.5 ${
+                      i === 0
+                        ? "bg-ink text-paper hover:opacity-85"
+                        : "border border-line text-ink-soft hover:border-ink hover:text-ink"
+                    }`}
+                  >
+                    {getContactIcon(link.label)}
+                    <span>{link.label}</span>
+                  </a>
+                </Magnetic>
               ))}
             </div>
           </div>

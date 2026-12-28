@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getVisual } from "./visuals";
 import { linkProps } from "@/lib/links";
+import Magnetic from "./Magnetic";
 
 const SLIDE_MS = 2000;
 
@@ -185,14 +186,16 @@ export default function ProjectCard({ project }) {
               </h3>
             </div>
 
-            <Link
-              href={`/projects/${project.id}`}
-              aria-label={`Learn more about ${project.title}`}
-              className={`inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-ink px-4 py-2 font-mono text-[11px] uppercase tracking-wide text-paper transition-all duration-300 hover:-translate-y-0.5 ${BUTTON_SHADOW}`}
-            >
-              Learn More
-              <span aria-hidden="true">→</span>
-            </Link>
+            <Magnetic className="shrink-0 self-start">
+              <Link
+                href={`/projects/${project.id}`}
+                aria-label={`Learn more about ${project.title}`}
+                className={`inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 font-mono text-[11px] uppercase tracking-wide text-paper transition-all duration-300 hover:-translate-y-0.5 ${BUTTON_SHADOW}`}
+              >
+                Learn More
+                <span aria-hidden="true">→</span>
+              </Link>
+            </Magnetic>
           </div>
 
           <p className="mt-3 line-clamp-3 text-[14px] leading-relaxed text-ink-soft">

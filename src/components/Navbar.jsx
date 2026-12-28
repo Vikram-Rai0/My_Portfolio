@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { navLinks, siteMeta } from "@/data/content.js";
 import { linkProps } from "@/lib/links";
 import ThemeToggle from "./ThemeToggle";
+import Magnetic from "./Magnetic";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -79,13 +80,15 @@ export default function Navbar() {
         <div className="flex items-center gap-3">
           <ThemeToggle />
 
-          <a
-            href={siteMeta.resumeHref}
-            {...linkProps(siteMeta.resumeHref)}
-            className="hidden rounded-full bg-ink px-5 py-2.5 font-mono text-[13px] font-medium text-paper transition-transform hover:-translate-y-0.5 md:inline-block"
-          >
-            Resume
-          </a>
+          <Magnetic className="hidden md:inline-block">
+            <a
+              href={siteMeta.resumeHref}
+              {...linkProps(siteMeta.resumeHref)}
+              className="inline-flex rounded-full bg-ink px-5 py-2.5 font-mono text-[13px] font-medium text-paper transition-transform hover:-translate-y-0.5"
+            >
+              Resume
+            </a>
+          </Magnetic>
 
           {/* Mobile menu button */}
           <button
@@ -135,14 +138,16 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <a
-          href={siteMeta.resumeHref}
-          {...linkProps(siteMeta.resumeHref)}
-          onClick={handleLinkClick}
-          className="mt-4 block rounded-full bg-ink px-5 py-3 text-center font-mono text-[13px] font-medium text-paper transition-transform hover:-translate-y-0.5"
-        >
-          Resume
-        </a>
+        <Magnetic className="mt-4 block">
+          <a
+            href={siteMeta.resumeHref}
+            {...linkProps(siteMeta.resumeHref)}
+            onClick={handleLinkClick}
+            className="block rounded-full bg-ink px-5 py-3 text-center font-mono text-[13px] font-medium text-paper transition-transform hover:-translate-y-0.5"
+          >
+            Resume
+          </a>
+        </Magnetic>
       </div>
     </header>
   );

@@ -1,5 +1,6 @@
 import { hero } from "@/data/content.js";
 import Image from "next/image";
+import Magnetic from "./Magnetic";
 
 export default function Hero() {
   return (
@@ -28,17 +29,18 @@ export default function Hero() {
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             {hero.ctas.map((cta, i) => (
-              <a
-                key={cta.href}
-                href={cta.href}
-                className={
-                  i === 0
-                    ? "rounded-full bg-ink px-6 py-3 font-mono text-[12px] uppercase tracking-wide text-paper transition-transform hover:-translate-y-0.5"
-                    : "rounded-full border border-line px-6 py-3 font-mono text-[12px] uppercase tracking-wide text-ink-soft transition-colors hover:border-ink hover:text-ink"
-                }
-              >
-                {cta.label}
-              </a>
+              <Magnetic key={cta.href}>
+                <a
+                  href={cta.href}
+                  className={
+                    i === 0
+                      ? "inline-flex rounded-full bg-ink px-6 py-3 font-mono text-[12px] uppercase tracking-wide text-paper transition-transform hover:-translate-y-0.5"
+                      : "inline-flex rounded-full border border-line px-6 py-3 font-mono text-[12px] uppercase tracking-wide text-ink-soft transition-colors hover:border-ink hover:text-ink"
+                  }
+                >
+                  {cta.label}
+                </a>
+              </Magnetic>
             ))}
           </div>
 
