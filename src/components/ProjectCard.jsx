@@ -214,23 +214,27 @@ export default function ProjectCard({ project }) {
           </ul>
 
           <div className="mt-auto flex items-center gap-4 pt-4 font-mono text-[11px] uppercase tracking-wide">
-            <a
-              href={project.githubHref}
-              {...linkProps(project.githubHref)}
-              aria-label={`${project.title} source code on GitHub`}
-              className="text-ink-soft underline-offset-4 transition-colors hover:text-ink hover:underline"
-            >
-              GitHub ↗
-            </a>
-            {project.liveHref && (
+            <Magnetic>
               <a
-                href={project.liveHref}
-                {...linkProps(project.liveHref)}
-                aria-label={`View ${project.title} live`}
-                className="text-ink-soft underline-offset-4 transition-colors hover:text-ink hover:underline"
+                href={project.githubHref}
+                {...linkProps(project.githubHref)}
+                aria-label={`${project.title} source code on GitHub`}
+                className="font-semibold text-ink underline-offset-4 transition-colors hover:underline dark:text-white"
               >
-                Live ↗
+                GitHub ↗
               </a>
+            </Magnetic>
+            {project.liveHref && (
+              <Magnetic>
+                <a
+                  href={project.liveHref}
+                  {...linkProps(project.liveHref)}
+                  aria-label={`View ${project.title} live`}
+                  className="font-semibold text-ink underline-offset-4 transition-colors hover:underline dark:text-white"
+                >
+                  Live ↗
+                </a>
+              </Magnetic>
             )}
           </div>
         </div>

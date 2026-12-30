@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProjectBundle, getProjectSlugs } from "@/lib/projects";
 import { linkProps } from "@/lib/links";
+import Magnetic from "@/components/Magnetic";
 import ProjectLayout from "@/components/project/ProjectLayout";
 import ProjectGallery from "@/components/project/ProjectGallery";
 import Section from "@/components/project/Section";
@@ -162,23 +163,27 @@ export default async function ProjectDetails({ params }) {
                 <span aria-hidden="true">→</span>
               </Link>
               {project.liveHref && (
+                <Magnetic>
+                  <a
+                    href={project.liveHref}
+                    {...linkProps(project.liveHref)}
+                    className={`${secondaryButton} text-ink dark:text-white`}
+                  >
+                    View live
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </Magnetic>
+              )}
+              <Magnetic>
                 <a
-                  href={project.liveHref}
-                  {...linkProps(project.liveHref)}
-                  className={secondaryButton}
+                  href={project.githubHref}
+                  {...linkProps(project.githubHref)}
+                  className={`${secondaryButton} text-ink dark:text-white`}
                 >
-                  View live
+                  GitHub
                   <span aria-hidden="true">↗</span>
                 </a>
-              )}
-              <a
-                href={project.githubHref}
-                {...linkProps(project.githubHref)}
-                className={secondaryButton}
-              >
-                GitHub
-                <span aria-hidden="true">↗</span>
-              </a>
+              </Magnetic>
             </div>
           </div>
 
